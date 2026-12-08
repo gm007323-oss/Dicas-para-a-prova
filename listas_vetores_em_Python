@@ -1,0 +1,94 @@
+Os slides mostram uma revisão introdutória de listas/vetores em Python (armazenar vários valores em uma variável, índices começando em 0, 
+acesso via lista[indice], vetor vazio, com valores iniciais ou repetidos como [0] * 100).   Para transformar essas regras em programas na prática, 
+seguem algumas dicas e mini-exemplos que combinam o que está nos slides:
+
+1. Comece pelo índice zero e evite "estourar" o limiteComo a contagem 
+começa em 0, um vetor de tamanho N vai de 0 até N - 1.   Em estados_regiao_sul = ['RS', 'SC', 'PR'], os índices válidos são 0, 1 e 2. 
+Tentar acessar estados_regiao_sul[3] gera erro (IndexError).   Dica: use len(vetor) quando precisar saber quantos elementos existem na 
+lista sem contar na mão.2. Escolha o formato inicial conforme o problemaLista com dados prontos (['RS', 'SC', 'PR']): ótima para menus fixos,
+dias da semana, categorias ou opções conhecidas.   Lista vazia ([] ou list()): ideal quando você ainda vai receber dados do usuário ou ler de 
+algum lugar (ex.: ler 5 notas e guardar na lista).   Lista pré-preenchida ([0, 0, 0] ou [0] * 100): útil quando já sabe quantas "caixinhas" 
+precisa e quer inicializar contadores, placares ou leituras com zero.   
+
+3. Altere um valor específico usando o índiceAssim como você lê um valor 
+com vetor[i], você também pode substituir o valor guardado naquela posição:   Pythonnotas = [0, 0, 0] # começa com 3 posições zeradas
+
+PYTHON 
+
+notas[0] = 8.5 # atualiza a 1ª posição (índice 0)
+notas[1] = 7.0 # atualiza a 2ª posição (índice 1)
+print(notas) # [8.5, 7.0, 0]
+
+4. Combine vetores com laços de repetição (for)Quando o vetor cresce (como [0] * 100), acessar posição por posição na 
+mão fica inviável. Use for para percorrer os elementos ou os índices:   Python
+
+PYTHON
+
+estados_regiao_sul = ["RS", "SC", "PR"]
+
+# Percorrendo os valores diretamente
+for estado in estados_regiao_sul:
+  print("Estado:", estado)
+
+# Percorrendo pelos índices (0, 1, 2)
+for i in range(len(estados_regiao_sul)):
+  print(f"Posição {i} = {estados_regiao_sul[i]}")
+
+5. Monte pequenos programas progressivos para treinarNível 1 (Consulta): criar uma lista de produtos ou estados e imprimir o 
+primeiro e o último item usando índices.   Nível 2 (Atualização): criar um vetor votos = [0, 0, 0] para 3 candidatos, pedir o número do 
+candidato (0, 1 ou 2) e somar +1 na posição escolhida.   Nível 3 (Acumulador): criar uma lista com 5 temperaturas ou vendas e calcular a soma/média 
+percorrendo o vetor.
+
+Aqui tens um código completo em Python que junta os conceitos apresentados nos slides (listas/vetores, contagem a partir do 0, acesso/alteração por índice e vetores inicializados com zeros) num exemplo prático e funcional, respeitando a ortografia e expressões do português de Portugal.
+
+Python
+# 1. Lista com valores iniciais (índices 0, 1 e 2)
+estados_regiao_sul = ["RS", "SC", "PR"]
+
+# 2. Vetor inicializado com zeros (3 posições: índices 0, 1 e 2)
+votos = [0, 0, 0]
+
+print("=== Sistema de Votação — Região Sul ===")
+
+while True:
+  print("\nEscolha um estado para votar:")
+  for i in range(len(estados_regiao_sul)):
+    print(f"  [{i}] - {estados_regiao_sul[i]}")
+  print("  [-1] - Encerrar e mostrar resultados")
+
+  escolha = input("Digite o número correspondente: ").strip()
+
+  if escolha == "-1":
+    break
+
+  # Verifica se o utilizador introduziu um número inteiro
+  if escolha.lstrip("-").isdigit():
+    indice = int(escolha)
+
+    # Garante que o índice está dentro dos limites da lista (0 até len - 1)
+    if 0 <= indice < len(estados_regiao_sul):
+      votos[indice] += 1  # Atualiza o valor na posição escolhida
+      print(f"Voto registado para {estados_regiao_sul[indice]}!")
+    else:
+      print("Posição inválida! Tente novamente.")
+  else:
+    print("Entrada inválida! Digite um número inteiro.")
+
+print("\n=== Resultado Final ===")
+for i in range(len(estados_regiao_sul)):
+  estado = estados_regiao_sul[i]
+  total = votos[i]
+  print(f"Posição {i} ({estado}): {total} voto(s)")
+
+O que este programa faz
+Usa estados_regiao_sul para guardar os nomes dos estados nas posições 0, 1 e 2.
+
+Cria votos = [0, 0, 0] para ter um contador inicializado a zero para cada posição.
+
+Lê a escolha do utilizador, valida se o índice existe (0 <= indice < len(...)) para evitar erros de limite e soma 
++1 na posição correspondente (votos[indice] += 1).
+
+No fim, percorre os vetores com range(len(...)) para apresentar o total de cada posição.
+
+Se querias o código completo para outro tema ou exercício específico (como notas de alunos, stock ou outro enunciado), 
+diz-me qual é que adapto logo.
